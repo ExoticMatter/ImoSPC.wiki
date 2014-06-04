@@ -36,10 +36,10 @@ Once ImoSPC is initialized, you can now load metadata using `ImoSPC.open`.
         ImoSPC.open("url/to/file.spc", { autostart: true });
     }
 
-API
+Links
 ---
 
-(under construction)
+[API reference](https://github.com/ShadowFan-X/ImoSPC/wiki/API-Reference)
 
 Compiling
 ---------

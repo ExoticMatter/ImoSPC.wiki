@@ -7,71 +7,161 @@ ImoSPC provides methods giving you both basic playback controls as well as more 
 ## Functions
 
 #### ImoSPC.init(*options* = null)
+The following optional parameters can be passed as the object ***options***:
+- **autostart : boolean**: If `true`, then when open() is called, files will begin playing immediately after they are loaded. The default value is `false`.
+- **autoplay : boolean**: If `false`, then playlists will not automatically switch from one track to the next at the end of the track.
+
+Initializes the ImoSPC runtime so it can be used. The initialization is asynchronous, so listen for the `init` event rather than doing anything immediately. If there is a failure, `initerror` will be raised instead.
 
 #### ImoSPC.open(url : string, *options* = null)
+The following optional parameters can be passed as the object ***options***:
+- **autostart : boolean**: If defined, then overrides the current autostart setting.
+- **userdata : object**: An arbitrary JavaScript object to be associated with the loaded track and playlist.
 
-#### ImoSPC.play(track : ImoSPC.Track, startAt : number = 0)
+Loads SPC metadata from the specified SPC file or Zip archive.
 
-#### ImoSPC.play(playlist : ImoSPC.Playlist, *track* : ImoSPC.Track | number = 0, *startAt* : number = 0)
+To open a single SPC file out of an archive, use a fragment identifier, like so:
 
-#### ImoSPC.pause() : boolean
+    http://example.com/archive.zip#file.spc
 
-#### ImoSPC.unpause() : boolean
+The fragment identifier cannot contain hash characters; they must be URL-encoded. All special URL characters
 
-#### ImoSPC.stop() : boolean
+Nested zip files are not supported; URLs such as the following will fail with `BAD_URL`:
 
-#### ImoSPC.time() : number
+    http://example.com/archive.zip#inner.zip#file.spc
 
-#### ImoSPC.getVolume() : number
+Once the SPC metadata is loaded, the `load` event will be raised. If the metadata can’t be loaded, then the `loaderror` event will be raised instead.
 
-#### ImoSPC.setVolume(volume : number)
+#### Other
+##### ImoSPC.play(track : Track, startAt : number = 0)
+##### ImoSPC.play(playlist : Playlist, *track* : Track | number = 0, *startAt* : number = 0)
+Plays the specified track or playlist, starting at the specified time in seconds.
+
+##### ImoSPC.pause() : boolean
+Pauses the currently playing track or playlist. If nothing was playing, then `false` is returned; otherwise, `true` is returned.
+
+##### ImoSPC.unpause() : boolean
+Resumes the previously playing track or playlist after it was paused. If nothing was playing, or if something was playing but not paused, then `false` is returned; otherwise, `true` is returned.
+
+##### ImoSPC.stop() : boolean
+Stops the currently playing track or playlist. If nothing was playing, then `false` is returned; otherwise, `true` is returned.
+
+##### ImoSPC.time() : number
+Gets the playback position of the current track, in seconds, or -1 if nothing is playing.
+
+##### ImoSPC.getVolume() : number
+##### ImoSPC.setVolume(volume : number)
+Gets and sets the volume at which all SPC files will be played, respectively. **volume** must be in the range of [0, 1].
+
+##### ImoSPC.currentTrack() : ImoSPC.Track
+Gets the currently playing track, or null if nothing is playing.
+
+##### ImoSPC.currentPlaylist() : ImoSPC.Playlist
+Gets the currently playing playlist, or null if no playlist is playing.
+
+## Properties
 
 ## Classes
-
 ### ImoSPC.Track
+#### Methods
+##### Track.play(*startAt* : number = 0)
+##### Track.pause() : boolean
+##### Track.unpause() : boolean
+##### Track.stop() : boolean
+##### Track.time() : number
 
-#### Track.play(*startAt* : number = 0)
-
-#### Track.pause() : boolean
-
-#### Track.unpause() : boolean
-
-#### Track.stop() : boolean
-
-#### Track.time() : number
+#### Properties
+- **Track.url : string**
+- **Track.path : string**
+- **Track.archive : string**
+- **Track.title : string**
+- **Track.length : number**
+- **Track.game : string**
+- **Track.artist : string**
+- **Track.publisher : string**
+- **Track.copyright : number**
+- **Track.osttitle : string**
+- **Track.ostdisc : number**
+- **Track.osttrack : string**
+- **Track.osttracknum : number**
+- **Track.osttrackchar : string**
+- **Track.userdata : object**
 
 ### ImoSPC.Playlist
+#### Constructor
+##### Playlist(tracks : Array)
 
-#### Playlist.play(*track* : ImoSPC.Track | number = 0, *startAt* : number = 0)
+#### Methods
+##### Playlist.play(*track* : Track | number = 0, *startAt* : number = 0)
+##### Playlist.pause() : boolean
+##### Playlist.unpause() : boolean
+##### Playlist.stop() : boolean
+##### Playlist.first() : Track
+##### Playlist.previous() : Track
+##### Playlist.current() : Track
+##### Playlist.next() : Track
+##### Playlist.last() : Track
+##### Playlist.indexOfFirst() : number
+##### Playlist.indexOfPrevious() : number
+##### Playlist.indexOfCurrent() : number
+##### Playlist.indexOfNext() : number
+##### Playlist.indexOfLast() : number
+##### Playlist.sort(*trackSort* = TrackSort.Chronological) : Playlist
+##### Playlist.sortReverse(*trackSort* = TrackSort.Chronological) : Playlist
 
-#### Playlist.pause() : boolean
-
-#### Playlist.unpause() : boolean
-
-#### Playlist.stop() : boolean
+#### Properties
+- **Playlist.tracks : Array**
+- **Playlist.length : number**
+- **Playlist.userdata : object**
 
 ### ImoSPC.InitEvent
-
 ### ImoSPC.LoadEvent
-
 ### ImoSPC.PlayStateEvent
 
 ## Enumerations
+### ImoSPC.Error
+- **Error.SUCCESS**
+- **Error.UNKNOWN**
+- **Error.INVALID_SPC**
+- **Error.INVALID_ZIP**
+- **Error.EMPTY_ARCHIVE**
+- **Error.UNKNOWN_FILE_TYPE**
+- **Error.BAD_URL**
+- **Error.DOWNLOAD_ERROR**
+- **Error.SECURITY_ERROR**
+- **Error.DOWNLOAD_ABORTED**
+- **Error.IO_ERROR**
+- **Error.PATH_NOT_FOUND**
+- **Error.BROWSER_NOT_SUPPORTED**
+- **Error.TIMEOUT**
+- **Error.FLASHBLOCK**
+
+### ImoSPC.Runtime
+- **Runtime.NONE**
+- **Runtime.HTML5**
+- **Runtime.FLASH**
+
+### ImoSPC.PlaybackState
+- **PlaybackState.STOPPED**
+- **PlaybackState.PLAYING**
+- **PlaybackState.PAUSED**
+- **PlaybackState.BUFFERING**
+- **PlaybackState.LOADING**
+
+### ImoSPC.TrackSort
+- **TrackSort.Title**
+- **TrackSort.Game**
+- **TrackSort.URL**
+- **TrackSort.Filename**
+- **TrackSort.Chronological**
 
 ## Events
-
 #### init : ImoSPC.InitEvent
-
 #### initerror : ImoSPC.InitEvent
-
 #### load : ImoSPC.LoadEvent
-
 #### loaderror : ImoSPC.LoadEvent
-
 #### playstatechange : ImoSPC.PlayStateEvent
-
 #### ImoSPC.addEventListener(type : string, listener : Function)
-
 #### ImoSPC.removeEventListener(type : string, listener : Function)
 
 Adds and removes an event listener, respectively. Event listeners are called in the order they are added, and they are removed in the reverse order; i.e. when a single listener is added twice and removed once, the second listener will be removed.

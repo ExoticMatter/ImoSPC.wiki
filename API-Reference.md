@@ -83,8 +83,8 @@ Gets the currently playing playlist, or null if no playlist is playing.
 - **Track.osttitle : string**
 - **Track.ostdisc : number**
 - **Track.osttrack : string**
-- **Track.osttracknum : number**
-- **Track.osttrackchar : string**
+    - **Track.osttracknum : number**
+    - **Track.osttrackchar : string**
 - **Track.userdata : object**
 
 ### ImoSPC.Playlist

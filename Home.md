@@ -8,7 +8,7 @@ ImoSPC provides an API for playing [SPC] files and Zip archives, as well as read
 Basic usage
 -----------
 
-You need to grab `imospc.js`, `imo-w-spc.js`, `imo-w-unzip.js`, and `imo-fl.swf` from [the repository](https://github.com/ShadowFan-X/ImoSPC/tree/master/bin). Or, you can [compile](#compiling) it yourself.
+You need to grab `imospc.js`, `imo-w-spc.js`, `imo-w-unzip.js`, and `imo-fl.swf` from [the repository](../../tree/master/bin). Or, you can [compile](#compiling) it yourself.
 
 These files need those exact names, and they need to be stored in the same directory.
 ```html

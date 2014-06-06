@@ -2,14 +2,19 @@
 
 ImoSPC provides methods giving you both basic playback controls as well as more “sophisticated” features such as fairly accurate time-telling, seeking, volume controls, getting SPC metadata, and detecting playback state changes.
 
+**Important**: ImoSPC2 is currently in an alpha stage, so its API is subject to change.
+
 (under construction)
 
 ## Functions
 
+#### ImoSPC.querySupportedRuntimes(callback : Function)
 #### ImoSPC.init(*options* = null)
 The following optional parameters can be passed as the object ***options***:
 - **autostart : boolean**: If `true`, then when open() is called, files will begin playing immediately after they are loaded. The default value is `false`.
 - **autoplay : boolean**: If `false`, then playlists will not automatically switch from one track to the next at the end of the track.
+- **preferredRuntime : Runtime**: If specified, then ImoSPC will try to load the specified runtime, if possible.
+- **timeout : number**: If specified, then the maximum amount of time in seconds to wait for ImoSPC to load before failing with `TIMEOUT`. The default value is 5 seconds.
 
 Initializes the ImoSPC runtime so it can be used. The initialization is asynchronous, so listen for the `init` event rather than doing anything immediately. If there is a failure, `initerror` will be raised instead.
 
@@ -60,6 +65,21 @@ Gets the currently playing track, or null if nothing is playing.
 Gets the currently playing playlist, or null if no playlist is playing.
 
 ## Properties
+#### ImoSPC.autostart : boolean
+#### ImoSPC.autoplay : boolean
+#### ImoSPC.allowMultipleInstances : boolean
+#### ImoSPC.version
+**version.major : number**<br />
+**version.minor : number**<br />
+**version.build : number**
+
+The version number of the loaded ImoSPC build.
+
+**version.runtime : Runtime**
+
+Indicates what runtime, if any, is currently running.
+
+**Note**: ImoSPC2 is currently in an alpha stage, so interpret 1.9.1 as "alpha."
 
 ## Classes
 ### ImoSPC.Track
@@ -68,6 +88,7 @@ Gets the currently playing playlist, or null if no playlist is playing.
 ##### Track.pause() : boolean
 ##### Track.unpause() : boolean
 ##### Track.stop() : boolean
+##### Track.seek(to : number, *isRelative* : boolean = false) : boolean
 ##### Track.time() : number
 
 #### Properties
@@ -120,26 +141,24 @@ Gets the currently playing playlist, or null if no playlist is playing.
 
 ## Enumerations
 ### ImoSPC.Error
-- **Error.SUCCESS**
-- **Error.UNKNOWN**
-- **Error.INVALID_SPC**
-- **Error.INVALID_ZIP**
-- **Error.EMPTY_ARCHIVE**
-- **Error.UNKNOWN_FILE_TYPE**
-- **Error.BAD_URL**
-- **Error.DOWNLOAD_ERROR**
-- **Error.SECURITY_ERROR**
-- **Error.DOWNLOAD_ABORTED**
-- **Error.IO_ERROR**
-- **Error.PATH_NOT_FOUND**
-- **Error.BROWSER_NOT_SUPPORTED**
-- **Error.TIMEOUT**
-- **Error.FLASHBLOCK**
+- **Error.SUCCESS**: Self-explanatory.
+- **Error.UNKNOWN**: An unknown error occurred.
+- **Error.INVALID_SPC**: Attempted to load a bad SPC file.
+- **Error.INVALID_ZIP**: Attempted to load a bad Zip archive.
+- **Error.EMPTY_ARCHIVE**: Attempted to load an empty archive.
+- **Error.UNKNOWN_FILE_TYPE**: Attempted to load a file that was neither an SPC file nor a Zip archive.
+- **Error.BAD_URL**: The URL is malformed.
+- **Error.DOWNLOAD_ERROR**: A download error occurred. If the error was an HTTP error, then the error message will be accompanied with the HTTP response code.
+- **Error.IO_ERROR**: An I/O error occurred when trying to download or read a file.
+- **Error.PATH_NOT_FOUND**: The requested file could not be found in the archive.
+- **Error.BROWSER_NOT_SUPPORTED**: The user is using a browser that doesn’t support HTML5 and either doesn’t have Flash installed, or has the Flash plug-in disabled.
+- **Error.TIMEOUT**: The initialization timeout has expired.
+- **Error.FLASHBLOCK**: Flashblock-like behaviour was detected. The initialization is still pending, and will complete as soon as ImoSPC’s Flash backend is allowed to run.
 
 ### ImoSPC.Runtime
-- **Runtime.NONE**
-- **Runtime.HTML5**
-- **Runtime.FLASH**
+- **Runtime.NONE**: init() has not been called, or it has been called, but is still initializing.
+- **Runtime.FLASH**: ImoSPC is running through its Flash backend.
+- **Runtime.HTML5**: ImoSPC is running through its HTML5 backend.
 
 ### ImoSPC.PlaybackState
 - **PlaybackState.STOPPED**

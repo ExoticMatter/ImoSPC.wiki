@@ -10,11 +10,47 @@ First off, you’ll need the following files from [the bin](../../tree/master/bi
 - **imo-w-unzip.js**
 - **imo-w-spc.js**
 
-And then you need to add the script to the page, like so:
+And then you need to add the script to your HTML file’s `<head>` section, like so:
 
 ```html
 <script type="text/javascript" src="url/to/imospc.js"></script>
 ```
+
+Preparing
+---------
+Add a new script to your HTML’s `<head>`:
+```html
+<script type="text/javascript>
+    function onInitOk(evt) {
+        // ...
+    }
+
+    function onInitError(evt) {
+        // ...
+    }
+
+    function onLoadOk(evt) {
+        // ...
+    }
+
+    function onLoadError(evt) {
+        // ...
+    }
+
+    function onPlayStateChange(evt) {
+        // ...
+    }
+
+    ImoSPC.addEventListener('init', onInitOk);
+    ImoSPC.addEventListener('load', onLoadOk);
+    ImoSPC.addEventListener('initerror', onInitError);
+    ImoSPC.addEventListener('loaderror', onLoadError);
+    ImoSPC.addEventListener('playstatechange', onPlayStateChange);
+</script>
+```
+The event listeners will be implemented later.
+
+For completeness, add an empty `<style>` tag to your `<head>`. It will also be used later.
 
 The UI
 ------
@@ -45,12 +81,45 @@ Now you need a UI. Add this to your document’s `<body>` section:
     </td>
     <td style="width: 100%">
       <!-- This is the seek bar. -->
-      <div id="seek"></div>
+      <div id="seek">
+        <span class="timer" id="now">0:00</span>
+        <span class="timer" id="length">0:00</span>
+      </div>
     </td>
     <td class="btngroup">
       <!-- This is the volume control. -->
+      <span class="ui-icon ui-icon-volume-on volicon"></span>
       <div id="volume"></div>
     </td>
   </tr>
 </table>
+```
+You need an error dialog, too:
+```html
+<!-- insert dialog here -->
+```
+Now, you are ready to invoke jQuery UI. Add the following to your `<script>`, in the global scope:
+```javascript
+$(function() {
+    setupButtons();
+    setupSeekBar();
+    setupVolumeSlider();
+    setupDialog();
+});
+
+function setupButtons() {
+    // ..
+}
+
+function setupSeekBar() {
+    // ..
+}
+
+function setupVolumeSlider() {
+    // ..
+}
+
+function setupDialog() {
+    // ..
+}
 ```

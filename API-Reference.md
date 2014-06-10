@@ -1,5 +1,3 @@
-# ImoSPC API
-
 ImoSPC provides methods giving you both basic playback controls as well as more “sophisticated” features such as fairly accurate time-telling, seeking, volume controls, getting SPC metadata, and detecting playback state changes.
 
 **Important**: ImoSPC2 is currently in an alpha stage, so its API is subject to change.
@@ -36,6 +34,10 @@ Nested zip files are not supported; URLs such as the following will fail with `B
     http://example.com/archive.zip#inner.zip#file.spc
 
 Once the SPC metadata is loaded, the `load` event will be raised. If the metadata can’t be loaded, then the `loaderror` event will be raised instead.
+
+**Important:** There are security restrictions on loading files across domains. In order to use cross-domain requests, you must first:
+- [Enable CORS on your server.](http://www.html5rocks.com/en/tutorials/cors/#toc-adding-cors-support-to-the-server) This is for the HTML5 backend.
+- [Add a cross-domain policy file to your server.](http://www.adobe.com/devnet/adobe-media-server/articles/cross-domain-xml-for-streaming.html) This is for the Flash backend.
 
 #### Other
 ##### ImoSPC.play(track : Track, startAt : number = 0)

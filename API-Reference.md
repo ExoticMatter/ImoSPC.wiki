@@ -6,8 +6,8 @@ ImoSPC provides methods giving you both basic playback controls as well as more 
 
 ## Functions
 
-#### ImoSPC.querySupportedRuntimes(callback : Function)
-#### ImoSPC.init(*options* = null)
+#### function ImoSPC.querySupportedRuntimes(callback : Function)
+#### function ImoSPC.init(*options* = null)
 The following optional parameters can be passed as the object ***options***:
 - **autostart : boolean**: If `true`, then when open() is called, files will begin playing immediately after they are loaded. The default value is `false`.
 - **autoplay : boolean**: If `false`, then playlists will not automatically switch from one track to the next at the end of the track.
@@ -16,7 +16,7 @@ The following optional parameters can be passed as the object ***options***:
 
 Initializes the ImoSPC runtime so it can be used. The initialization is asynchronous, so listen for the `init` event rather than doing anything immediately. If there is a failure, `initerror` will be raised instead.
 
-#### ImoSPC.open(url : string, *options* = null)
+#### function ImoSPC.open(url : string, *options* = null)
 The following optional parameters can be passed as the object ***options***:
 - **autostart : boolean**: If defined, then overrides the current autostart setting.
 - **userdata : object**: An arbitrary JavaScript object to be associated with the loaded track and playlist.
@@ -40,44 +40,52 @@ Once the SPC metadata is loaded, the `load` event will be raised. If the metadat
 - [Add a cross-domain policy file to your server.](http://www.adobe.com/devnet/adobe-media-server/articles/cross-domain-xml-for-streaming.html) This is for the Flash backend.
 
 #### Other
-##### ImoSPC.play(track : Track, startAt : number = 0)
-##### ImoSPC.play(playlist : Playlist, *track* : Track | number = 0, *startAt* : number = 0)
+##### function ImoSPC.play(track : Track, startAt : number = 0)
+##### function ImoSPC.play(playlist : Playlist, *track* : Track | number = 0, *startAt* : number = 0)
 Plays the specified track or playlist, starting at the specified time in seconds.
 
-##### ImoSPC.pause() : boolean
+##### function ImoSPC.pause() : boolean
 Pauses the currently playing track or playlist. If nothing was playing, then `false` is returned; otherwise, `true` is returned.
 
-##### ImoSPC.unpause() : boolean
+##### function ImoSPC.unpause() : boolean
 Resumes the previously playing track or playlist after it was paused. If nothing was playing, or if something was playing but not paused, then `false` is returned; otherwise, `true` is returned.
 
-##### ImoSPC.stop() : boolean
+##### function ImoSPC.stop() : boolean
 Stops the currently playing track or playlist. If nothing was playing, then `false` is returned; otherwise, `true` is returned.
 
-##### ImoSPC.time() : number
+##### function ImoSPC.time() : number
 Gets the playback position of the current track, in seconds, or -1 if nothing is playing.
 
-##### ImoSPC.getVolume() : number
-##### ImoSPC.setVolume(volume : number)
+##### function ImoSPC.getVolume() : number
+##### function ImoSPC.setVolume(volume : number)
 Gets and sets the volume at which all SPC files will be played, respectively. **volume** must be in the range of [0, 1].
 
-##### ImoSPC.currentTrack() : ImoSPC.Track
+##### function ImoSPC.currentTrack() : ImoSPC.Track
 Gets the currently playing track, or null if nothing is playing.
 
-##### ImoSPC.currentPlaylist() : ImoSPC.Playlist
+##### function ImoSPC.currentPlaylist() : ImoSPC.Playlist
 Gets the currently playing playlist, or null if no playlist is playing.
 
 ## Properties
-#### ImoSPC.autostart : boolean
-#### ImoSPC.autoplay : boolean
-#### ImoSPC.allowMultipleInstances : boolean
-#### ImoSPC.version
-**version.major : number**<br />
-**version.minor : number**<br />
-**version.build : number**
+#### var ImoSPC.autostart : boolean
+If `true`, then when metadata for a file is loaded, it will play automatically. The default value is `false`.
+
+#### var ImoSPC.autoplay : boolean
+If `true`, then sequential playlists are enabled when calling `Playlist.play`. Otherwise, only one track will be played. The default value is `true`.
+
+#### var ImoSPC.allowMultipleInstances : boolean
+If `true`, then the runtime will allow multiple SPC files to be playing simultaneously in separate browser tabs. The default value is `false`.
+
+**Important**: This can only affect instances of ImoSPC running on the same domain. Furthermore, an instance in one browser can’t pause an instance running in a different browser.
+
+#### const ImoSPC.version
+**const version.major : number**<br />
+**const version.minor : number**<br />
+**const version.build : number**
 
 The version number of the loaded ImoSPC build.
 
-**version.runtime : Runtime**
+**const version.runtime : Runtime**
 
 Indicates what runtime, if any, is currently running.
 
@@ -86,12 +94,16 @@ Indicates what runtime, if any, is currently running.
 ## Classes
 ### ImoSPC.Track
 #### Methods
-##### Track.play(*startAt* : number = 0)
-##### Track.pause() : boolean
-##### Track.unpause() : boolean
-##### Track.stop() : boolean
-##### Track.seek(to : number, *isRelative* : boolean = false) : boolean
-##### Track.time() : number
+##### function Track.play(*startAt* : number = 0)
+Plays a solo track, starting at the specified time.
+
+##### function Track.seek(to : number, *isRelative* : boolean = false) : boolean
+If the track is playing, then the track will relocate to the specified time, and return `true`. Otherwise, returns `false`.
+
+##### function Track.pause() : boolean
+##### function Track.unpause() : boolean
+##### function Track.stop() : boolean
+##### function Track.time() : number
 
 #### Properties
 - **Track.url : string**
@@ -115,22 +127,22 @@ Indicates what runtime, if any, is currently running.
 ##### Playlist(tracks : Array)
 
 #### Methods
-##### Playlist.play(*track* : Track | number = 0, *startAt* : number = 0)
-##### Playlist.pause() : boolean
-##### Playlist.unpause() : boolean
-##### Playlist.stop() : boolean
-##### Playlist.first() : Track
-##### Playlist.previous() : Track
-##### Playlist.current() : Track
-##### Playlist.next() : Track
-##### Playlist.last() : Track
-##### Playlist.indexOfFirst() : number
-##### Playlist.indexOfPrevious() : number
-##### Playlist.indexOfCurrent() : number
-##### Playlist.indexOfNext() : number
-##### Playlist.indexOfLast() : number
-##### Playlist.sort(*trackSort* = TrackSort.Chronological) : Playlist
-##### Playlist.sortReverse(*trackSort* = TrackSort.Chronological) : Playlist
+##### function Playlist.play(*track* : Track | number = 0, *startAt* : number = 0)
+##### function Playlist.pause() : boolean
+##### function Playlist.unpause() : boolean
+##### function Playlist.stop() : boolean
+##### function Playlist.first() : Track
+##### function Playlist.previous() : Track
+##### function Playlist.current() : Track
+##### function Playlist.next() : Track
+##### function Playlist.last() : Track
+##### function Playlist.indexOfFirst() : number
+##### function Playlist.indexOfPrevious() : number
+##### function Playlist.indexOfCurrent() : number
+##### function Playlist.indexOfNext() : number
+##### function Playlist.indexOfLast() : number
+##### function Playlist.sort(*trackSort* = TrackSort.Chronological) : Playlist
+##### function Playlist.sortReverse(*trackSort* = TrackSort.Chronological) : Playlist
 
 #### Properties
 - **Playlist.tracks : Array**
@@ -158,32 +170,44 @@ Indicates what runtime, if any, is currently running.
 - **Error.FLASHBLOCK**: Flashblock-like behaviour was detected. The initialization is still pending, and will complete as soon as ImoSPC’s Flash backend is allowed to run.
 
 ### ImoSPC.Runtime
-- **Runtime.NONE**: init() has not been called, or it has been called, but is still initializing.
-- **Runtime.FLASH**: ImoSPC is running through its Flash backend.
-- **Runtime.HTML5**: ImoSPC is running through its HTML5 backend.
+- **const Runtime.NONE**: init() has not been called, or it has been called, but is still initializing.
+- **const Runtime.FLASH**: ImoSPC is running through its Flash backend.
+- **const Runtime.HTML5**: ImoSPC is running through its HTML5 backend.
 
 ### ImoSPC.PlaybackState
-- **PlaybackState.STOPPED**
-- **PlaybackState.PLAYING**
-- **PlaybackState.PAUSED**
-- **PlaybackState.BUFFERING**
-- **PlaybackState.LOADING**
+- **const PlaybackState.STOPPED**
+- **const PlaybackState.PLAYING**
+- **const PlaybackState.PAUSED**
+- **const PlaybackState.BUFFERING**
+- **const PlaybackState.LOADING**
 
 ### ImoSPC.TrackSort
-- **TrackSort.Title**
-- **TrackSort.Game**
-- **TrackSort.URL**
-- **TrackSort.Filename**
-- **TrackSort.Chronological**
+- **const TrackSort.Title**
+- **const TrackSort.Game**
+- **const TrackSort.URL**
+- **const TrackSort.Filename**
+- **const TrackSort.Chronological**
 
 ## Events
-#### init : ImoSPC.InitEvent
-#### initerror : ImoSPC.InitEvent
-#### load : ImoSPC.LoadEvent
-#### loaderror : ImoSPC.LoadEvent
-#### playstatechange : ImoSPC.PlayStateEvent
-#### ImoSPC.addEventListener(type : string, listener : Function)
-#### ImoSPC.removeEventListener(type : string, listener : Function)
+#### event init : ImoSPC.InitEvent
+Raised when ImoSPC has been initialized successfully.
+
+#### event initerror : ImoSPC.InitEvent
+Raised when ImoSPC couldn’t be initialized. The event descriptor’s `error` field will indicate what error occurred.
+
+#### event load : ImoSPC.LoadEvent
+Raised when the metadata for a file is loaded. This event can be used even when `autostart` is enabled.
+
+#### event loaderror : ImoSPC.LoadEvent
+Raised when either:
+- The metadata for a file could not be loaded.
+- A file could not be downloaded for playback.
+
+#### event playstatechange : ImoSPC.PlayStateEvent
+Raised whenever ImoSPC’s playback state changes.
+
+#### function ImoSPC.addEventListener(type : string, listener : Function)
+#### function ImoSPC.removeEventListener(type : string, listener : Function)
 
 Adds and removes an event listener, respectively. Event listeners are called in the order they are added, and they are removed in the reverse order; i.e. when a single listener is added twice and removed once, the second listener will be removed.
 

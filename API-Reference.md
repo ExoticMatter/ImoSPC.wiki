@@ -101,26 +101,33 @@ Plays a solo track, starting at the specified time.
 If the track is playing, then the track will relocate to the specified time, and return `true`. Otherwise, returns `false`.
 
 ##### function Track.pause() : boolean
+Pauses the track and returns `true`, if it is playing. Otherwise, returns `false`. Also returns `false` if the track is already paused.
+
 ##### function Track.unpause() : boolean
+Unpauses the track and returns `true`, if it is paused. Otherwise, returns `false`.
+
 ##### function Track.stop() : boolean
+Stops the track and returns `true` if it is playing.
+
 ##### function Track.time() : number
+Gets returns the time in seconds at which the track is playing, or `-1` if the track is not playing or paused.
 
 #### Properties
-- **Track.url : string**
-- **Track.path : string**
-- **Track.archive : string**
-- **Track.title : string**
-- **Track.length : number**
-- **Track.game : string**
-- **Track.artist : string**
-- **Track.publisher : string**
-- **Track.copyright : number**
-- **Track.osttitle : string**
-- **Track.ostdisc : number**
-- **Track.osttrack : string**
-    - **Track.osttracknum : number**
-    - **Track.osttrackchar : string**
-- **Track.userdata : object**
+- **Track.url : string**: The complete URL from which the track was loaded.
+- **Track.path : string**: The path to the track within its parent archive, or `undefined` if the track wasn’t loaded from an archive.
+- **Track.archive : string**: The complete URL of the archive from which the track was loaded, or `undefined` if the track wasn’t loaded from an archive.
+- **Track.title : string**: The title of the track, or `undefined` if the SPC file doesn’t have a title in its metadata.
+- **Track.length : number**: The length of the track, in seconds.
+- **Track.game : string**: The name of the game the track is from, or `undefined` if the SPC file doesn’t have the name of the game in its metadata.
+- **Track.artist : string**: The name of the artist who composed the track, or `undefined` if the SPC file doesn’t have the name of the track’s artist in its metadata.
+- **Track.publisher : string**: The name of the publisher who published the game the track is from, or `undefined` if the SPC file doesn’t have the publisher name in its metadata.
+- **Track.copyright : number**: The copyright year, or `undefined` if the SPC file doesn’t specify a copyright year in its metadata.
+- **Track.osttitle : string**: The title of the original sound track (OST) the track is from, if any.
+- **Track.ostdisc : number**: The OST disc the track is from, if any.
+- **Track.osttrack : string**: The track number, if any, which may have an arbitrary ASCII character appended.
+    - **Track.osttracknum : number**: The track number, as a number. Since alphabetical sorting [doesn’t work](http://en.wikipedia.org/wiki/Collation#Issues_with_numbers) with numbers, this value should be used when sorting tracks manually.
+    - **Track.osttrackchar : string**: An optional character appended to the track number.
+- **Track.userdata : object**: The object that was passed to `ImoSPC.open()`, if any.
 
 ### ImoSPC.Playlist
 #### Constructor

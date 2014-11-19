@@ -132,6 +132,7 @@ Gets returns the time in seconds at which the track is playing, or `-1` if the t
 ### ImoSPC.Playlist
 #### Constructor
 ##### Playlist(tracks : Array)
+Creates a new playlist from an array of tracks. All objects in the array must be an instance of `ImoSPC.Track`.
 
 #### Methods
 ##### function Playlist.play(*track* : Track | number = 0, *startAt* : number = 0)
@@ -182,18 +183,20 @@ Gets returns the time in seconds at which the track is playing, or `-1` if the t
 - **const Runtime.HTML5**: ImoSPC is running through its HTML5 backend.
 
 ### ImoSPC.PlaybackState
-- **const PlaybackState.STOPPED**
-- **const PlaybackState.PLAYING**
-- **const PlaybackState.PAUSED**
-- **const PlaybackState.BUFFERING**
-- **const PlaybackState.LOADING**
+- **const PlaybackState.STOPPED**: Self-explanatory. Also raised when a playlist or solo track finishes playing, or when switching from one playlist to another, from one solo track to another, from a playlist to a solo track, and vice-versa. Note that after the `STOPPED` state event is raised, there is no longer a “current track.”
+- **const PlaybackState.PLAYING**: Self-explanatory.
+- **const PlaybackState.PAUSED**: Self-explanatory. Note that the paused track is still loaded as the current track.
+- **const PlaybackState.BUFFERING**: Raised when waiting for more audio to play. This usually happens after seeking, although when using the HTML5 player on a slow computer, it may also be raised when a track first starts playing.
+- **const PlaybackState.LOADING**: Raised when loading a file.
 
 ### ImoSPC.TrackSort
 - **const TrackSort.Title**
 - **const TrackSort.Game**
 - **const TrackSort.URL**
 - **const TrackSort.Filename**
-- **const TrackSort.Chronological**
+- **const TrackSort.Chronological**: Sort tracks by their OST title, disc number, and tracks, where possible. Otherwise, sort by title.
+
+These are mostly self-explanatory.
 
 ## Events
 #### event init : ImoSPC.InitEvent

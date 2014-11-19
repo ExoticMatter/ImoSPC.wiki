@@ -20,7 +20,7 @@ Preparing
 ---------
 Add a new script to your HTML’s `<head>`:
 ```html
-<script type="text/javascript>
+<script type="text/javascript">
     function onInitOk(evt) {
         // ...
     }

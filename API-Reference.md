@@ -170,38 +170,38 @@ Creates a new playlist from an array of tracks. All objects in the array must be
 
 ### ImoSPC.LoadEvent
 #### Properties
-- **const LoadEvent.url : string**
-- **const LoadEvent.userdata : object**
-- **const LoadEvent.track : ImoSPC.Track**
-- **const LoadEvent.playlist : ImoSPC.Playlist**
-- **const LoadEvent.corruptFiles : string[]**
-- **const LoadEvent.error : ImoSPC.Error**
-- **const LoadEvent.httpStatus : number**
+- **const LoadEvent.url : string**: The full URL of the file that was loaded or being attempted to load.
+- **const LoadEvent.userdata : object**: The same object that was passed to `ImoSPC.open()`.
+- **const LoadEvent.track : ImoSPC.Track**: The track that was loaded, or `undefined` if an error occurred or an archive containing multiple SPC files was loaded.
+- **const LoadEvent.playlist : ImoSPC.Playlist**: A playlist containing all tracks in the file that was loaded, or `undefined` if an error occurred.
+- **const LoadEvent.corruptFiles : string[]**: An array containing the paths of all corrupt SPC files, or SPC files with unsupported compression modes, in the Zip archive that was loaded. This will be an empty array if no SPC files were corrupt.
+- **const LoadEvent.error : ImoSPC.Error**: What error prevented the file from being loaded, if any.
+- **const LoadEvent.httpStatus : number**: If `error` is `DOWNLOAD_ERROR`, then contains the HTTP response code that was returned. If `httpStatus` is not an HTTP error code, then a miscellaneous non-HTTP download error occurred.
 
 ### ImoSPC.PlayStateEvent
 #### Properties
-- **const PlayStateEvent.state : ImoSPC.PlaybackState**
-- **const PlayStateEvent.track : ImoSPC.Track**
-- **const PlayStateEvent.playlist : ImoSPC.Playlist**
-- **const PlayStateEvent.index : number**
-- **const PlayStateEvent.previousTrack : ImoSPC.Track**
-- **const previousIndex : number**
+- **const PlayStateEvent.state : ImoSPC.PlaybackState**: Defines the current state of the SPC player.
+- **const PlayStateEvent.track : ImoSPC.Track**: The track that `state` applies to.
+- **const PlayStateEvent.playlist : ImoSPC.Playlist**: The playlist that `state` applies to.
+- **const PlayStateEvent.index : number**: The index of the track that `state` applies to.
+- **const PlayStateEvent.previousTrack : ImoSPC.Track**: The previous track that was playing, or `undefined` if nothing. This property only exists for the `LOADING` state, and isn’t used when switching from one playlist to another playlist.
+- **const PlayStateEvent.previousIndex : number**: The index of the previous track that was playing, or `undefined` if nothing. This property only exists for the `LOADING` state, and isn’t used when switching from one playlist to another playlist.
 
 ## Enumerations
 ### ImoSPC.Error
-- **Error.SUCCESS**: Self-explanatory. Evaluates to `false`. All other error codes evaluate to `true`.
-- **Error.UNKNOWN**: An unknown error occurred.
-- **Error.INVALID_SPC**: Attempted to load a bad SPC file.
-- **Error.INVALID_ZIP**: Attempted to load a bad Zip archive.
-- **Error.EMPTY_ARCHIVE**: Attempted to load an empty archive.
-- **Error.UNKNOWN_FILE_TYPE**: Attempted to load a file that was neither an SPC file nor a Zip archive.
-- **Error.BAD_URL**: The URL is malformed.
-- **Error.DOWNLOAD_ERROR**: A download error occurred. If the error was an HTTP error, then the error message will be accompanied with the HTTP response code.
-- **Error.IO_ERROR**: An I/O error occurred when trying to download or read a file.
-- **Error.PATH_NOT_FOUND**: The requested file could not be found in the archive.
-- **Error.BROWSER_NOT_SUPPORTED**: The user is using a browser that doesn’t support HTML5 and either doesn’t have Flash installed, or has the Flash plug-in disabled.
-- **Error.TIMEOUT**: The initialization timeout has expired.
-- **Error.FLASHBLOCK**: Flashblock-like behaviour was detected. The initialization is still pending, and will complete as soon as ImoSPC’s Flash backend is allowed to run.
+- **const Error.SUCCESS**: Self-explanatory. Evaluates to `false`. All other error codes evaluate to `true`.
+- **const Error.UNKNOWN**: An unknown error occurred.
+- **const Error.INVALID_SPC**: Attempted to load a bad SPC file.
+- **const Error.INVALID_ZIP**: Attempted to load a bad Zip archive.
+- **const Error.EMPTY_ARCHIVE**: Attempted to load an empty archive.
+- **const Error.UNKNOWN_FILE_TYPE**: Attempted to load a file that was neither an SPC file nor a Zip archive.
+- **const Error.BAD_URL**: The URL is malformed.
+- **const Error.DOWNLOAD_ERROR**: A download error occurred. If the error was an HTTP error, then the error message will be accompanied with the HTTP response code.
+- **const Error.IO_ERROR**: An I/O error occurred when trying to download or read a file.
+- **const Error.PATH_NOT_FOUND**: The requested file could not be found in the archive.
+- **const Error.BROWSER_NOT_SUPPORTED**: The user is using a browser that doesn’t support HTML5 and either doesn’t have Flash installed, or has the Flash plug-in disabled.
+- **const Error.TIMEOUT**: The initialization timeout has expired.
+- **const Error.FLASHBLOCK**: Flashblock-like behaviour was detected. The initialization is still pending, and will complete as soon as ImoSPC’s Flash backend is allowed to run.
 
 ### ImoSPC.Runtime
 - **const Runtime.NONE**: init() has not been called, or it has been called, but is still initializing.

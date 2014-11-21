@@ -95,6 +95,8 @@ Indicates what runtime, if any, is currently running.
 
 ## Classes
 ### ImoSPC.Track
+Tracks are SPC files, which may or may not be part of an archive. They include metadata fields, which are described in the Properties section below Methods.
+
 #### Methods
 ##### function Track.play(*startAt* : number = 0)
 Plays a solo track, starting at the specified time.
@@ -132,6 +134,8 @@ Gets returns the time in seconds at which the track is playing, or `-1` if the t
 - **Track.userdata : object**: The object that was passed to `ImoSPC.open()`, if any.
 
 ### ImoSPC.Playlist
+Playlists allow multiple tracks to be played automatically. By default, tracks are played in the order they are loaded from the Zip archive, but they can be sorted using `Playlist.sort()`, or you can create new playlists entirely using the constructor.
+
 #### Constructor
 ##### Playlist(tracks : ImoSPC.Track[])
 Creates a new playlist from an array of tracks. All objects in the array must be an instance of `ImoSPC.Track`.

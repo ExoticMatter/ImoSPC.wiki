@@ -7,6 +7,8 @@ ImoSPC provides methods giving you both basic playback controls as well as more 
 ## Functions
 
 #### function ImoSPC.querySupportedRuntimes(callback : Function)
+Checks to see what [runtimes](#imospcruntime) are supported, and passes an array of them to `callback`. Obviously, `NONE` is never included in the array.
+
 #### function ImoSPC.init(*options* = null)
 The following optional parameters can be passed as the object ***options***:
 - **autostart : boolean**: If `true`, then when open() is called, files will begin playing immediately after they are loaded. The default value is `false`.
@@ -131,7 +133,7 @@ Gets returns the time in seconds at which the track is playing, or `-1` if the t
 
 ### ImoSPC.Playlist
 #### Constructor
-##### Playlist(tracks : Array)
+##### Playlist(tracks : ImoSPC.Track[])
 Creates a new playlist from an array of tracks. All objects in the array must be an instance of `ImoSPC.Track`.
 
 #### Methods
@@ -158,12 +160,32 @@ Creates a new playlist from an array of tracks. All objects in the array must be
 - **Playlist.userdata : object**
 
 ### ImoSPC.InitEvent
+#### Properties
+- **const InitEvent.version = ImoSPC.version**: The version information for the loaded ImoSPC runtime.
+- **const InitEvent.error : ImoSPC.Error**: A value indicating what error, if any, prevented ImoSPC from being initialized.
+
 ### ImoSPC.LoadEvent
+#### Properties
+- **const LoadEvent.url : string**
+- **const LoadEvent.userdata : object**
+- **const LoadEvent.track : ImoSPC.Track**
+- **const LoadEvent.playlist : ImoSPC.Playlist**
+- **const LoadEvent.corruptFiles : string[]**
+- **const LoadEvent.error : ImoSPC.Error**
+- **const LoadEvent.httpStatus : number**
+
 ### ImoSPC.PlayStateEvent
+#### Properties
+- **const PlayStateEvent.state : ImoSPC.PlaybackState**
+- **const PlayStateEvent.track : ImoSPC.Track**
+- **const PlayStateEvent.playlist : ImoSPC.Playlist**
+- **const PlayStateEvent.index : number**
+- **const PlayStateEvent.previousTrack : ImoSPC.Track**
+- **const previousIndex : number**
 
 ## Enumerations
 ### ImoSPC.Error
-- **Error.SUCCESS**: Self-explanatory.
+- **Error.SUCCESS**: Self-explanatory. Evaluates to `false`. All other error codes evaluate to `true`.
 - **Error.UNKNOWN**: An unknown error occurred.
 - **Error.INVALID_SPC**: Attempted to load a bad SPC file.
 - **Error.INVALID_ZIP**: Attempted to load a bad Zip archive.

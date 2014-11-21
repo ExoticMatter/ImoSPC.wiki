@@ -22,14 +22,14 @@ ImoSPC.init();
 ```
 ```javascript
 function myInitFailproc(e) {
-    // This isn't the best way to handle initerror, but it will suffice for this example.
+    // This isn't a good way to handle initerror, but it demonstrates the idea.
     alert("Failed to initialize!");
 }
 ```
 Once ImoSPC is initialized, you can now load metadata using `ImoSPC.open`.
 ```javascript
 function myInitproc() {
-    // Passing autoplay: true here will cause the opened file to play immediately.
+    // Passing autostart: true here will cause the opened file to play immediately.
     // You can also pass autostart: true to ImoSPC.init to use this behaviour by default.
     // You can also listen for the 'load' event instead of using autostart.
     ImoSPC.open("url/to/file.spc", { autostart: true });

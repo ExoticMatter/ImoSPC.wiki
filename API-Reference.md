@@ -220,7 +220,7 @@ Creates a new playlist from an array of tracks. All objects in the array must be
 - **const TrackSort.Game**
 - **const TrackSort.URL**
 - **const TrackSort.Filename**
-- **const TrackSort.Chronological**: Sort tracks by their OST title, disc number, and tracks, where possible. Otherwise, sort by title.
+- **const TrackSort.Chronological**: Sort tracks by their OST title, disc number, and track numbers, where possible. Otherwise, sort by title.
 
 These are mostly self-explanatory.
 

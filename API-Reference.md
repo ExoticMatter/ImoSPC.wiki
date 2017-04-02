@@ -62,6 +62,9 @@ Gets the playback position of the current track, in seconds, or -1 if nothing is
 ##### function ImoSPC.setVolume(volume : number)
 Gets and sets the volume at which all SPC files will be played, respectively. **volume** must be in the range of [0, 1].
 
+##### function ImoSPC.setRepeat(repeat : boolean)
+Sets whether the track plays infinitely or stops when the end of the track is reached.
+
 ##### function ImoSPC.currentTrack() : ImoSPC.Track
 Gets the currently playing track, or null if nothing is playing.
 

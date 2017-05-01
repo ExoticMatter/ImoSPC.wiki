@@ -48,5 +48,9 @@ To compile ImoSPC, you need [Emscripten], [FlasCC], and [Flex].
 
 (under construction)
 
+Under Windows: compile `imo-w-spc.js` and `imo-w-unzip.js` by running `make-workers.bat`.
+
+Under Linux: compile `imospc.js` with `make main`.
+
 [SPC]:http://en.wikipedia.org/wiki/Nintendo_S-SMP#Format
 [Emscripten]:https://github.com/kripken/emscripten
